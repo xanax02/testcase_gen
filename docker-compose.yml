@@ -1,0 +1,21 @@
+version: '3'
+services:
+  myapp:
+    build: .
+    env_file:
+      - .env
+    image: ${IMAGE_TAG}
+    ports:
+      - "8000:8000"
+      - "443:443"
+      - "80:80"
+    expose:
+      - "8000"
+      - "443"
+      - "80"
+    volumes:
+      - ${MEDIA_PATH}:/testcase_app/backend/testcase_backend_project/media
+      - ${LOGS_PATH}/app_logs:/testcase_app/backend/testcase_backend_project/logs
+      - ${LOGS_PATH}/nginx:/var/log/nginx
+      - ${LOGS_PATH}/supervisor:/var/log/supervisor
+      - ${LOGS_PATH}/gunicorn:/var/log/gunicorn

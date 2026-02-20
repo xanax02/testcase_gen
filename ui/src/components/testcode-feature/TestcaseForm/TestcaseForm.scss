@@ -1,0 +1,169 @@
+.testcase-form {
+  background-color: #fff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  font-size: 1rem;
+  color: #757585;
+
+  .bulk-toggle {
+    color: #757585 !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  .toggle-wrapper {
+    display: flex;
+    gap: 8px;
+  }
+
+  .single-testcase,
+  .bulk-testcase {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.8rem;
+    min-width: 400px;
+    //   border: 1px solid #dbdce6!important;
+
+    .custom-textarea {
+      resize: none;
+      font-family: monospace;
+      white-space: pre-wrap;
+      padding: 10px;
+      border: none;
+      background-color: #fdfdfd;
+      min-height: 20rem;
+      max-height: 40rem;
+
+      &:focus {
+        border: 1px solid #dbdce6;
+        box-shadow: 0 0 0 2px rgba(136, 136, 136, 0.2);
+      }
+    }
+
+    //ace editor
+    .ace_editor,
+    .ace_editor * {
+      font-family: "Monaco", "Menlo", "Ubuntu Mono", "Droid Sans Mono",
+        "Consolas", monospace !important;
+      font-weight: 400 !important;
+      letter-spacing: 0 !important;
+      font-size: 16px !important;
+      direction: ltr !important;
+      text-align: left !important;
+    }
+  }
+
+  input[type="text"],
+  textarea {
+    border: 1px solid #dbdce6;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: none;
+    background-color: #fdfdfd;
+
+    &:focus {
+      border: 1px solid #dbdce6;
+      box-shadow: 0 0 0 2px rgba(136, 136, 136, 0.2);
+      outline: none;
+    }
+  }
+
+  .custom-textarea {
+    min-height: 40rem;
+    max-height: 40rem;
+    font-family: monospace;
+    white-space: pre-wrap;
+  }
+
+  button[type="submit"] {
+    align-self: flex-start;
+    color: #757575;
+    border: 1px solid #dbdce6;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #f5f5f5;
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 2px rgba(0, 68, 204, 0.3);
+    }
+  }
+}
+
+.testCaseDescription {
+  min-height: 6rem !important;
+  max-height: 6rem;
+}
+
+.testStepDescription {
+  height: 200px !important;
+
+  &.error {
+    border: 1px solid #ff4d4f !important;
+  }
+}
+
+.testcaseName {
+  border: 1px solid #dbdce6;
+  color: #757575;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.ant-switch-checked {
+  background-color: #7453c8 !important;
+}
+.submit-button {
+  max-width: 5rem;
+  text-align: center;
+  max-height: 2.6rem;
+  background-color: #7453c8 !important;
+  color: white !important;
+  border: 1px solid #dbdce6;
+  border-radius: 6px;
+  padding: 0.5rem;
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ant-switch-checked {
+  background-color: #7453c8 !important;
+}
+
+.submit-button {
+  max-width: 5rem;
+  text-align: center;
+  max-height: 2.6rem;
+  background-color: #7453c8 !important;
+  color: white !important;
+  border: 1px solid #dbdce6;
+  border-radius: 6px;
+  padding: 0.5rem;
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-button:hover {
+  opacity: 0.6;
+}
+
+.submit-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

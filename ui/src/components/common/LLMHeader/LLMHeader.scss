@@ -1,0 +1,23 @@
+.header__llm {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  & div {
+    // min-width: 15rem;
+    max-width: 100%;
+    height: 3rem;
+  }
+}
+
+
+
+@media screen and (max-width: 696px) {
+  .header__llm {
+    & div {
+      height: 2.5rem;
+    }
+  }
+}

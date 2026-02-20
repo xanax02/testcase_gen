@@ -1,0 +1,305 @@
+.rag-resources-collapsible {
+  .rag-info-header {
+    margin: 0px;
+    padding-top: 1.2rem;
+    border-bottom: 1px solid #e7e8ee;
+    margin-bottom: 1.7rem;
+    .rag-info-heading {
+      margin-left: 1.2rem;
+      margin-bottom: 1rem;
+    }
+  }
+
+  .rag-resource-banner {
+    border: 1px solid oklch(0.882 0.059 254.128);
+    background-color: oklch(0.97 0.014 254.604);
+    border-radius: 0.5rem;
+    margin-inline: 1.5rem;
+    padding-inline: 1rem;
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+    margin-bottom: 2rem;
+
+    .banner-icon {
+      color: oklch(0.623 0.214 259.815);
+      font-size: 1rem;
+      margin-top: -1.2rem;
+    }
+
+    .banner-info {
+      .info-title {
+        color: oklch(0.424 0.199 265.638);
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+      .info-description {
+        color: oklch(0.488 0.243 264.376);
+      }
+    }
+  }
+
+  .rag-resource-banner-warning {
+    border: 1px solid oklch(88.24% 0.059 90);
+    background-color: oklch(97.06% 0.014 90);
+    border-radius: 0.5rem;
+    margin-inline: 1.5rem;
+    padding-inline: 1rem;
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+    margin-bottom: 2rem;
+
+    .banner-icon-warning {
+      color: oklch(79.444% 0.17083 71.184);
+      font-size: 1rem;
+      margin-top: -1.2rem;
+    }
+
+    .banner-info-warning {
+      .info-title-warning {
+        color: oklch(50% 0.1 90);
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+      .info-description-warning {
+        color: oklch(50% 0.1 90);
+      }
+    }
+  }
+
+  .rag-resource-banner-error {
+    border: 1px solid oklch(0.8 0.1 25);
+    background-color: oklch(0.98 0.05 25);
+    border-radius: 0.5rem;
+    margin-inline: 1.5rem;
+    padding-inline: 1rem;
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+    margin-bottom: 2rem;
+
+    .banner-icon-error {
+      color: oklch(0.7 0.2 25);
+      font-size: 1rem;
+      margin-top: -1.2rem;
+    }
+
+    .banner-info-error {
+      .info-title-error {
+        color: oklch(0.4 0.2 25);
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+      .info-description-error {
+        color: oklch(0.4 0.2 25);
+        font-size: 0.85rem;
+      }
+    }
+  }
+
+  .form-input-fields {
+    padding-inline: 1.5rem;
+  }
+
+  .info-section {
+    margin-bottom: 1rem;
+  }
+
+  .info-section label {
+    font-weight: bold;
+  }
+
+  .input-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    .ant-input {
+      max-width: 100%;
+    }
+
+    .ant-select {
+      max-width: 100%;
+    }
+  }
+
+  .ant-collapse-header {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  .rag-form-title {
+    color: #000;
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+  }
+
+  .collection-radio-group {
+    margin-top: 16px; /* Adjust as necessary */
+  }
+  .rag-form {
+    margin-bottom: 0;
+  }
+  .rag-form-count {
+    color: #000;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+
+  .rag-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .user-credentials-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Change the radio button selection color to grey */
+
+  /* Override hover and focus effects */
+  /* Default Hover and Focus Effect */
+  .ant-radio-wrapper:hover .ant-radio-inner,
+  .ant-radio:focus .ant-radio-inner,
+  .ant-radio:hover .ant-radio-inner {
+    border-color: #7453c8 !important;
+  }
+
+  /* Checked (Selected) State */
+  .ant-radio-checked .ant-radio-inner {
+    border-color: #7453c8 !important;
+    background-color: #7453c8 !important;
+  }
+
+  /* Active Click Effect */
+  .ant-radio:active .ant-radio-inner {
+    border-color: #533f99 !important;
+  }
+
+  /* Disabled State */
+  .ant-radio-disabled .ant-radio-inner {
+    background-color: #f5f5f5 !important;
+    border-color: #d9d9d9 !important;
+  }
+
+  .ant-radio-disabled .ant-radio-inner::after {
+    background-color: #bfbfbf !important;
+  }
+
+  .rag-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+
+    // .ant-btn {
+    //   width: 122.88px;
+    //   height: 36px;
+    // }
+  }
+
+  .ant-collapse {
+    background-color: #f7f7f7;
+    border-radius: 8px;
+    padding: 1rem;
+  }
+
+  .ant-collapse-item {
+    margin-bottom: 1rem;
+  }
+
+  .ant-collapse-header {
+    background-color: #e6f7ff;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .ant-collapse-content {
+    padding: 0 1rem 1rem;
+  }
+
+  .error-message {
+    margin-left: 1.25rem !important;
+    color: red;
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .mandatory {
+    color: red;
+  }
+
+  .button_class {
+    // margin-top: 20px;
+    // margin-left: 20px;
+    height: 40px;
+    width: 120px;
+    padding: 4px 15px;
+    border-radius: 4px;
+    font-weight: 400;
+    background-color: #7453c8;
+    color: white;
+    border: none;
+    cursor: pointer;
+
+    &:hover,
+    &:focus {
+      background-color: #7453c8;
+      color: #e7e8ee !important;
+    }
+
+    &[disabled] {
+      background-color: #f9f9fb !important;
+      color: #757575 !important;
+      cursor: not-allowed;
+      border: 1px solid #d9d9d9 !important;
+
+      &:hover,
+      &:focus {
+        background-color: #f9f9fb !important;
+        color: #757575 !important;
+        opacity: 1 !important;
+      }
+    }
+  }
+
+  .fetch-button {
+    width: 10rem;
+  }
+
+  .zipfile-download-option {
+    margin-left: 8px;
+    color: #555;
+    cursor: pointer;
+  }
+
+  .rag-form-actions {
+    margin-top: 1.5rem;
+    border-top: 1px solid #e7e8ee;
+    display: flex;
+    justify-content: right;
+    height: 4rem;
+    align-items: center;
+    padding-inline: 1.5rem;
+    background-color: #f5f5f5;
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+  }
+}

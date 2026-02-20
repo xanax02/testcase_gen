@@ -1,0 +1,121 @@
+.chatInput__container {
+  margin-bottom: 1.25rem;
+  margin-top: 1.25rem;
+  width: 100%;
+  border: 1px solid #e7e8ee;
+  position: relative;
+
+  &:focus {
+    border: 1px solid #e7e8ee;
+    outline: none;
+  }
+}
+
+.chatInput__upper-container {
+  width: 100%;
+}
+
+.container-top-padding {
+  padding-top: 0.25rem;
+}
+
+.custom-input {
+  width: 100%;
+  justify-content: center;
+  border: none;
+  border-radius: 4px;
+  padding: 0.8125rem 1.875rem 0.8125rem 1.25rem;
+  transition: border-color 0.3s;
+
+  &:hover,
+  &:focus {
+    border: none;
+    box-shadow: none;
+  }
+}
+
+.custom-icon {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  height: 1.5rem;
+  color: #d9d9d9;
+  cursor: pointer;
+}
+
+.stop-icon {
+  color: #7453c8;
+}
+
+.chatInput__lower-container {
+  // padding: 0.8125rem 1.875rem 0.8125rem 1.25rem;
+  width: 90%;
+
+  .upload__label {
+    position: absolute;
+    right: 3.25rem;
+    bottom: 0.7rem;
+    font-size: 1.2rem;
+  }
+
+  .upload-icon {
+    color: #7453c8;
+    margin-right: 1rem;
+  }
+
+  .file-input {
+    display: none;
+  }
+
+  .files__container {
+    display: flex;
+    padding-top: 0.3rem;
+
+    .file-name {
+      padding: 0.8125rem 1rem 0.8125rem 1rem;
+      margin-inline: 1rem;
+      display: flex;
+      overflow-x: scroll;
+      gap: 1rem;
+      border: 2px solid #e7e8ee;
+      margin-bottom: 0.5rem;
+      width: fit-content;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      -ms-overflow-style: none; /* IE and Edge */
+      scrollbar-width: none;
+    }
+
+    .remove-icon__container {
+      background-color: #fff;
+      margin-left: -1.9rem;
+      margin-top: -0.4rem;
+      height: 1.2rem;
+      width: 1.2rem;
+      border-radius: 50%;
+      border: 3px solid #7453c8;
+      display: flex;
+      z-index: 1;
+      align-items: center;
+      justify-content: center;
+      background-color: #7453c8;
+
+      .remove-icon {
+        color: #fff;
+        cursor: pointer;
+        font-size: 0.7rem;
+      }
+    }
+  }
+}
+
+// @media screen and (max-width: 1600px) {
+//   .chatInput__lower-container {
+//     .files__container {
+//       width: 90%;
+//     }
+//   }
+// }

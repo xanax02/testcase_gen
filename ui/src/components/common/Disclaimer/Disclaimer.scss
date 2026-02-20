@@ -1,0 +1,20 @@
+.disclaimer__container {
+  position: relative;
+  overflow: hidden;
+  margin: 20px 0;
+  text-align: center;
+
+  .close-btn__container {
+    position: absolute;
+    right: 1rem;
+    top: 0.6rem;
+  }
+
+  .close-btn {
+    cursor: pointer;
+  }
+}
+
+.no-display {
+  display: none !important;
+}

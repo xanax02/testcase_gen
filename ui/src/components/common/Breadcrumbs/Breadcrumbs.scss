@@ -1,0 +1,17 @@
+// Ensure higher specificity by using Ant's class and pseudo-classes
+.ant-breadcrumb a {
+  color: #4B5563; // Default breadcrumb item color
+  transition: color 0.2s;
+  font-weight:500;
+}
+
+.ant-breadcrumb .ant-breadcrumb-separator {
+  margin-inline: 20px !important; /* Adjust the spacing as needed */
+  color:  #4B5563 !important; /* Change separator color */
+  font-size: 0.875rem;
+}
+.active-breadcrumb a {
+  color:#1F2937!important; // Red font color for the active item
+  font-weight: 600; // Make it bold for emphasis
+  font-size:0.875rem;
+}

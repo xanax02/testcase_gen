@@ -1,0 +1,14 @@
+Name: LXOXF-223
+Summary:  Test to be performed  large number of files so rekey will take enough time to make changes to the guard point policy and verify the changes are successfully implemented.
+Test Steps:
+
+
+
+Name: LXOXF-296
+Summary: This test will rotate the key multiple times, on a guard point consisting small files
+Test Steps: 
+
+
+
+Name: LXOXF-353
+UPDATE 13

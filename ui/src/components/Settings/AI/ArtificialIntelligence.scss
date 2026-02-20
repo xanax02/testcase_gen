@@ -1,0 +1,41 @@
+:root {
+  --container-padding: 20px; /* Define padding once for consistent spacing */
+}
+
+.AI-container {
+  min-height: 100vh; /* Full viewport height */
+  display:flex;
+  padding: var(--container-padding); /* Use CSS variable for padding */
+  text-align: left;
+  flex:1;
+  flex-basis: auto; /* Specify that the container should take up space as needed */
+  flex-shrink: 0; /* Prevent shrinking when space is limited */
+  flex-grow: 0; /* Disable flex-grow to avoid sibling competition for space */
+  flex-direction: column;
+}
+
+.header-container {
+  display:flex;
+  flex-direction:row;
+  font-family: DM sans;
+  font-weight: 500;
+  font-size:1.25rem;
+  line-height: 1.6275rem;
+  letter-spacing: 0.5%;
+  color:#000000;
+  margin-top :2.5625rem;
+  margin-left:4.3125rem;
+  margin-right:4.3125rem;
+  width:auto;
+  min-width:66%;
+  justify-content: space-between;
+}
+  
+.breadcrumbs_container {
+  height:20px;
+  min-width:11%;
+  width:auto;
+  margin-top: 1.875rem;
+  margin-left:4.3125rem;
+  text-align:left ;
+}

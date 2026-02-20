@@ -1,0 +1,41 @@
+/* Main container styling */
+.nav-links-container {
+  width: 344px; /* Fixed width */
+  height: 120px; /* Minimum height to ensure space is reserved */
+  display: flex;
+  flex-direction: column; /* Align items vertically */
+  gap: 0px; /* Space between items */
+  margin-top: 2.125rem; /* Positioning relative to the page */
+  justify-content: left;
+}
+
+/* Individual item styling */
+.nav-item {
+  width: 100%; /* Fill the width of the parent container */
+  height: 40px; /* Fixed height for individual items */
+  display: flex;
+  align-items: center; /* Vertically center content */
+  padding-left:2.5rem; /* Padding for better spacing around content */
+  background: #fff; /* White background */
+  font-family: 'DM Sans', sans-serif; /* Font family */
+  font-size: 1rem; /* Font size */
+  font-weight: 400; /* Regular weight */
+  line-height: 1.5rem; /* Line height */
+  letter-spacing: 0.005em; /* Slight spacing for readability */
+  color: #4B5563; /* Default text color */
+  text-decoration: none; /* Remove underline */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for background and color */
+}
+
+/* Active state styling */
+.nav-item.active {
+  background-color: hsl(0, 0%, 97%); /* Background color for active link */
+  color: #4B5563; /* Active link color */
+  font-weight: 400; /* Regular weight for active links */
+}
+
+/* Hover effect for nav-item */
+.nav-item:hover {
+  background-color: hsl(0, 0%, 97%); /* Light grey background on hover */
+  color: #4B5563; /* Hover text color */
+}

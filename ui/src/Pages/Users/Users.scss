@@ -1,0 +1,35 @@
+.settings-container {
+  display: flex;
+  height: 100vh; /* Ensure the container takes the full viewport height */
+}
+
+.content-container {
+  flex-grow: 1; /* Remaining space is used by the content container */
+  padding: 20px; /* You can use CSS variables for consistency if needed */
+  min-width: 0; /* Ensures content container can shrink properly without overflowing */
+}
+
+.root__container {
+  .user-detail__container {
+    width: 100%;
+    border-bottom: 1px solid #b3b1b1;
+    display: flex;
+    // height: 4rem;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+
+    .user-btn__container {
+      width: fit-content;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+    }
+  }
+
+  .nav-app-icon {
+    font-size: 1rem;
+    margin-right: 1rem;
+    cursor: pointer;
+    color: #747272;
+  }
+}

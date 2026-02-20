@@ -1,0 +1,164 @@
+.License_Content {
+  min-width: 51%;
+  width:auto;
+  border: 0.0625rem solid #E7E8EE;
+  display:flex;
+  flex-direction: column;
+  gap:1.25rem;
+  padding:1.5625rem 2.3125rem 1.5625rem 2.3125rem;
+}
+.License_type {
+  min-width:85%;
+  width:auto;
+  height:23px;
+  display:flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap:0.625rem;
+}
+.License_Info {
+  min-width:85%;
+  width:auto;
+  height:94px;
+  gap:0.625rem;
+  display:flex;
+  flex-direction:column;
+}
+.License_Features {
+  min-width:85%;
+  width:auto;
+  height:216px;
+  gap:1.25rem;
+  display:flex;
+  flex-direction: column;
+}
+.License_Owner {
+  min-width:85%;
+  width:auto;
+  height:72px;
+  gap:0.625rem;
+  display:flex;
+  flex-direction:column;
+}
+.heading1 {
+  color:#6B7280;
+  font-family:DM sans;
+  font-weight:600;
+  font-size: 1.125rem;
+  line-height: 1.465rem;
+  letter-spacing: 0.5%;
+  text-align:left;
+}
+.heading2 {
+  color:#6B7280;
+  font-family:DM sans;
+  font-weight:600;
+  font-size: 1.125rem;
+  line-height: 1.465rem;
+  letter-spacing: 0.5%;
+  display:flex;
+  justify-content: space-between;
+}
+.status {
+  height:16px;
+  min-width:13%;
+  width:auto;
+  margin-top: 0.21875rem;
+  margin-bottom:0.21875rem;
+}
+.heading_text {
+  font-family: sans-serif;
+  font-weight:600;
+  font-size:0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.5%;
+  display:flex;
+  justify-content: left;
+  color:#71717A; 
+}
+.text1 {
+  color:#71717A;
+  font-family:DM Sans;
+  font-weight:500;
+  font-size:0.75rem;
+  line-height:1rem;
+  letter-spacing :0.5%;
+  text-align:center;
+  display:inline;
+}
+.content_text {
+  font-weight:500;
+  font-size:0.75rem;
+  line-height:1rem;
+  letter-spacing:0.5%;
+  color:#333333;
+}
+.Applications {
+  min-width:100%;
+  width:auto;
+  height:150px;
+  gap:0.625rem;
+  display:flex;
+  flex-direction:column;
+}
+.Features {
+  min-width:100%;
+  width:auto;
+  height:46px;
+  gap:0.625rem;
+  display:flex;
+  flex-direction:column;
+}
+.License_element {
+  min-width:85%;
+  width:auto;
+  height:16px;
+  display:flex;
+}
+.activate_button {
+  width:21%;
+  height:36px;
+  border-radius:0.25rem 0.25rem 0.25rem 0.25rem;
+  border:0.0625rem solid #BCB0F5;
+  background-color: #F7F5FF;
+  color:#BCB0F5;
+  padding:0.5rem 1rem 0.5rem 1rem;
+  gap:0.25rem;
+}
+
+.markdown-pre {
+  margin: 1rem 0 !important;
+  -webkit-box-shadow:
+    -10px 0px 13px -7px #000000,
+    10px 0px 13px -7px #000000,
+    35px -23px 2px -16px rgba(0, 0, 0, 0);
+  box-shadow:
+    -10px 0px 13px -7px #000000,
+    10px 0px 13px -7px #000000,
+    35px -23px 2px -16px rgba(0, 0, 0, 0);
+  position: relative;
+}
+.value_content {
+  max-width:18.1875rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.value_icon {
+
+}
+.code-copy-btn {
+
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: inline;
+  position:static;
+  margin-top: 2px;
+  margin-bottom:2px;
+}
+.code-copy-btn:hover {
+  opacity: 0.9;
+}
+.copy-icon {
+
+}

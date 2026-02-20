@@ -1,0 +1,28 @@
+.readonly-temp__container {
+  height: 100%;
+  border-top: 1px solid #e7e8ee;
+  padding: 1rem 3.375rem;
+  overflow-y: scroll;
+
+  p {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .readonly-code {
+    p {
+      margin-top: 1rem;
+    }
+  }
+
+  .readonly-steps {
+    white-space: pre-wrap;
+
+    .steps-container{
+      border: 1px solid #e7e8ee;
+      border-radius: 4px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+  }
+}

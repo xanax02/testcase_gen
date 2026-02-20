@@ -1,0 +1,34 @@
+.icon {
+  font-size: 1.25rem !important;
+  color: #7b61ff !important;
+}
+
+.spinner {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  row-gap: 12px;
+  .loading-font {
+    font-size: 14px;
+    letter-spacing: 1.01px;
+
+    // Default color class
+    &.default {
+      color: #7b61ff !important;
+    }
+
+    // Blue color class
+    &.blue {
+      color: blue; // Define the blue color for the text
+    }
+  }
+}
+
+.white {
+  & svg {
+    color: white;
+  }
+}

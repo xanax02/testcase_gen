@@ -1,0 +1,7 @@
+{
+    "google_client_id": "",
+    "google_client_secret": "",
+    "enabled_apps": "[]",
+    "llm_model_for_review": "gpt-4o-mini",
+    "llm_model_for_second_iteration": "gpt-4o-mini"
+}

@@ -1,0 +1,40 @@
+.project-details-page {
+  // Main container for the page
+  // background-color: oklch(0.967 0.003 264.542);
+  min-height: 100%;
+}
+
+.breadcrumbs {
+  width: 90%;
+  margin-inline: auto;
+  margin-top: 2rem;
+}
+
+.disclaimer__container {
+  margin: 20px 0;
+  text-align: center;
+}
+.project-tabs-container {
+  width: 80%;
+  margin-inline: auto;
+  margin-top: 1rem;
+}
+
+/* Customize the active tab color to grey */
+.ant-tabs .ant-tabs-tab:hover {
+  color: grey !important;
+}
+
+.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #7453c8 !important; /* Change the active tab text color to grey */
+}
+
+// /* Change the underline color of the active tab */
+.ant-tabs-ink-bar {
+  background-color: #7453c8 !important; /* Change the underline color to grey */
+}
+
+.tab-label {
+  width: 10rem;
+  text-align: center;
+}

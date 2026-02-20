@@ -1,0 +1,53 @@
+/* Styling for rating components */
+
+.rating-container {
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+}
+
+.rating-icon {
+  color: #aaa;
+  cursor: pointer;
+  font-size: 16px;
+  transition: color 0.2s;
+  
+  &:hover {
+    color: #7453C8;
+  }
+}
+
+.rating-display {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  
+  .rating-display-value {
+    display: flex;
+    align-items: center;
+    
+    .star-icon {
+      color: #f8c12c;
+      margin-right: 4px;
+      font-size: 16px;
+    }
+    
+    .rating-number {
+      font-weight: bold;
+      font-size: 14px;
+    }
+  }
+  
+  .view-review {
+    margin-left: 6px;
+    color: #7453C8;
+    font-size: 12px;
+    text-decoration: underline;
+  }
+}
+
+.review-modal-content {
+  max-height: 300px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}

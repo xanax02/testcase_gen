@@ -1,0 +1,9 @@
+.download-btn-container {
+  width: 100%;
+  display: flex;
+  justify-content: right;
+  .download-btn {
+    margin-right: 1rem;
+    cursor: pointer;
+  }
+}

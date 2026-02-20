@@ -1,0 +1,32 @@
+.License_state {
+    height:44px;
+    min-width:35%;
+    width:auto;
+    display:flex;
+    flex-direction: column;
+}
+.License_type {
+    font-family: DM sans;
+    font-weight: 600;
+    font-size:1rem;
+    line-height: 1.5rem;
+    letter-spacing: 0.5%;
+    color:#6B7280;
+    min-width:90%;
+    width:auto;
+}
+.License_date {
+    font-family: DM sans;
+    font-weight: 400;
+    font-size:0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.5%;
+    color:#6B7280;
+    display:flex;
+    justify-content:left;
+    min-width:100%;
+    width:auto;
+}
+.License_Icon {
+
+}

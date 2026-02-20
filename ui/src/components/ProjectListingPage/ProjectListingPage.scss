@@ -1,0 +1,138 @@
+.page_container {
+  .pagination {
+    display: flex;
+    justify-content: center; /* Center align pagination by default */
+    margin: 1rem 26rem; /* Add spacing */
+    max-width: 100%; /* Prevent the pagination from exceeding the container width */
+
+    & > ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center; /* Adjust pagination items dynamically */
+      gap: 0.5rem; /* Add spacing between items */
+    }
+  }
+}
+
+.project-container {
+  margin: 0 auto; /* Center the container */
+  padding: 0 8rem; /* Use padding for better scaling */
+  max-width: 1200px; /* Set a maximum width to prevent it from becoming too wide */
+  box-sizing: border-box; /* Ensure padding is included in the element's width calculation */
+}
+
+.navbar-project {
+  margin-top: 2%;
+  margin-bottom: 2%;
+}
+
+.header-container {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.header-title {
+  font-size: 2rem;
+}
+
+.add-project-btn {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+}
+
+.search-bar {
+  margin-top: 1rem;
+  border: 1px solid #ccc; /* Set a consistent border color */
+  
+  &:hover,
+  &:focus,&:focus-within {
+    border-color: #ccc; /* Prevent border color from changing */
+    outline: none; /* Remove focus outline if any */
+  }
+}
+
+/* Adding the provided classes */
+:where(.css-dev-only-do-not-override-qgg3xn).ant-input-affix-wrapper:hover {
+  border-color: #ccc; /* Set the hover border color */
+}
+
+:where(.css-dev-only-do-not-override-qgg3xn).ant-input-affix-wrapper:focus {
+  border-color: #ccc; /* Set the focus border color */
+}
+:where(.css-dev-only-do-not-override-qgg3xn).ant-input-affix-wrapper:focus-within {
+  border-color: #ccc; /* Set the focus border color */
+}
+
+:where(.css-dev-only-do-not-override-qgg3xn).ant-input-search > .ant-input-group > .ant-input-group-addon:last-child .ant-input-search-button:not(.ant-btn-primary):hover {
+  color: #ccc; /* Set the hover color */
+}
+:where(.css-dev-only-do-not-override-qgg3xn).ant-input-search > .ant-input-group > .ant-input-group-addon:last-child .ant-input-search-button:not(.ant-btn-primary):focus-within {
+  color: #ccc; /* Set the hover color */
+}
+:where(.css-dev-only-do-not-override-qgg3xn).ant-btn-default:not(:disabled):not(.ant-btn-disabled):hover {
+  color: #ccc; /* Set the color on hover */
+  border-color: #ccc; /* Set the border color on hover */
+}
+
+.project-table {
+  margin-top: 2rem;
+}
+
+.header-title {
+  font-size: 2rem; /* Instead of px, use rem for better scaling */
+}
+
+.add-project-btn {
+  font-size: 1rem; /* Adjust font size using rem */
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .project-container {
+    padding: 0 1rem; /* Reduce padding on smaller screens */
+  }
+
+  .header-title {
+    font-size: 1.5rem; /* Adjust font size on smaller screens */
+  }
+
+  .add-project-btn {
+    font-size: 0.9rem; /* Adjust button size */
+  }
+
+  .search-bar {
+    margin-top: 1rem;
+    border: 1px solid #ccc; // Set a consistent border color
+    
+    &:hover,
+    &:focus {
+      border-color: #ccc; // Prevent border color from changing
+      outline: none; // Remove focus outline if any
+    }
+  }
+}
+
+body {
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+.project-container {
+  max-width: 100%; /* Ensure the container doesn't overflow */
+}
+
+@media (max-width: 768px) {
+  .pagination {
+    padding: 0 1rem; /* Add padding for smaller screens */
+    justify-content: flex-start; /* Align pagination to the start */
+  }
+}
+

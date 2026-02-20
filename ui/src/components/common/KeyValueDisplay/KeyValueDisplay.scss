@@ -1,0 +1,44 @@
+.License_element {
+  min-width: 85%;
+  width: auto;
+  height: 16px;
+  display: flex;
+}
+
+.key {
+  min-width: 30%;
+  width: auto;
+  height: 16px;
+  display: flex;
+  justify-content: left;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  color: #71717a;
+}
+
+.symbol {
+  min-width: 3%;
+  width: auto;
+  height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5%;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #71717a;
+}
+
+.value {
+  min-width: 90%;
+  width: auto;
+  height: 16px;
+  font-size: 12px;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5%;
+  color: #71717a;
+  justify-content: left;
+  position: static;
+  display: flex;
+  align-items: center;
+}

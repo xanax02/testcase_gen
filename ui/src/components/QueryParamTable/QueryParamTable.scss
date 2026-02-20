@@ -1,0 +1,82 @@
+.name-warning{
+    margin: 0.2rem 0;
+    color: #ff2b2b !important;
+    font-weight: 400;
+}
+.custom-table{
+    border-bottom: 1px solid #ccc !important;
+}
+
+.custom-table .ant-table-container table>thead>tr:first-child >*:last-child {
+    border-start-end-radius: 0;
+}
+
+.custom-table .ant-table-container table>thead>tr:first-child >*:first-child {
+    border-start-start-radius: 0;
+}
+
+.input-field {  
+    border: none;
+    background-color: inherit;
+    padding: 0;
+
+    &:focus,
+    &:focus-within {
+        transition: none;
+        border-color: inherit;
+        box-shadow: none;
+    }
+}
+
+.dropdown-toggle__type {
+    display: flex;
+}
+.dropdown-toggle__type .ant-select-selector {
+    border: none !important;
+    background-color: inherit !important;
+    box-shadow: none !important;
+    transition: none !important;
+    padding: 0 !important;
+}
+
+.dropdown-toggle__type .ant-select-selector .ant-select-selection-item {
+    padding-right: 25px;
+}
+
+.dropdown-toggle__type_unfocused .ant-select-selector .ant-select-selection-item {
+    color: #D3D3D3;
+}
+
+.dropdown-toggle__type .ant-select-arrow {
+    stroke-width: 100;
+    stroke: #ADADAD;
+}
+  
+.required__checkbox span {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.ant-checkbox-checked .ant-checkbox-inner {
+    background-color: #5E47D2 !important;
+    border-color: #5E47D2 !important; 
+}
+
+.ant-checkbox:hover .ant-checkbox-inner {
+    border-color: #5E47D2 !important;
+}
+
+.ant-checkbox-checked .ant-checkbox-inner:after {
+    border-color: #ffff;
+}
+
+.trash-icon {
+    display: block;
+    margin: 0 auto;
+    color: #ADADAD;
+}
+
+.asterisk {
+    color: red;
+    font-size: 1.25rem;
+}

@@ -1,0 +1,51 @@
+.outer-container {
+  margin: 0 0 1rem 0;
+  width: 100%;
+
+  p:first-of-type {
+    margin-bottom: 1rem;
+  }
+
+  .video-player-contanier {
+    // height: 400px;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-top: 50%;
+  }
+
+  .react-player {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    & > video {
+      object-fit: contain;
+    }
+  }
+
+  .video_source {
+    margin-bottom: 1rem;
+  }
+
+  .selector-container {
+    margin-top: 0.5rem;
+    display: flex;
+    gap: 0.2rem;
+
+    .selector-container__button {
+      display: block;
+      width: 9rem;
+      background-color: #fff;
+      padding: 0.625rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid #e7e8ee;
+      color: #757575;
+    }
+
+    .selector-container__button--active {
+      border: 1px solid #7453c8;
+      color: #7453c8;
+    }
+  }
+}

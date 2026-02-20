@@ -1,0 +1,45 @@
+.file__container{
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    display: flex;
+}
+.file__container--icon-container{
+    padding: 0.7rem;
+    display: flex;
+    align-items: center;
+
+    .file__container--icon {
+        font-size: 1.3rem;
+        color: #8285A6;
+    }
+}
+
+.file__container--name-container{
+    padding: 0.5rem 0.7rem;
+    padding-left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+
+    .file__container--details {
+        color: #8285A6;
+        font-size: 0.875rem;
+    }
+
+    .file__download--icon {
+        color: #8285A6;
+        font-size: 1.3rem;
+        justify-self: end;
+        cursor: pointer;
+    }
+    .file__container--name{
+        word-break: break-all;
+    }
+}
+
+.separator {
+   font-weight: bold;
+   margin: 0 0.2rem;
+}

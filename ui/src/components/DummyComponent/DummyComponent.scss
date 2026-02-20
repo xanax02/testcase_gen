@@ -1,0 +1,138 @@
+.small__modal {
+  min-width: 900px;
+  max-width: 80vw;
+  position: relative;
+  display: flex;
+
+  .ant-modal-content {
+    border-radius: 5px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    .ant-modal-header {
+      display: flex;
+      align-items: center;
+      height: 3.5rem;
+      padding: 16px 32px;
+      margin-bottom: 0;
+
+      .ant-modal-title {
+        color: #000;
+        font-size: 1.25rem;
+        font-weight: 500;
+      }
+    }
+
+    .ant-modal-body {
+      height: 37vh;
+      padding: 16px;
+    }
+
+    .ant-modal-footer {
+      padding: 16px 32px;
+      margin-top: 16px;
+      height: 4rem;
+      border-top: 1px solid #d9d9d9;
+      display: flex;
+      align-items: center;
+      justify-content: right;
+      border-bottom: 0;
+    }
+  }
+
+  .ant-modal-close {
+    right: 20px !important;
+    top: 20px !important;
+  }
+
+  .toggle-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .question-icon {
+    cursor: pointer;
+    color: #888;
+  }
+
+  .text-container {
+    width: 100%;
+    flex-grow: 1;
+    display: flex;
+  }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+  .small__modal {
+    min-width: 85vw;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .small__modal {
+    min-width: 90vw;
+  }
+
+  .ant-modal-header {
+    padding: 12.8px 16px;
+  }
+
+  .ant-modal-footer {
+    padding: 0.8rem 1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .small__modal {
+    min-width: 95vw;
+  }
+
+  .ant-modal-header {
+    padding: 8px 16px;
+  }
+
+  .ant-modal-footer {
+    padding: 8px 16px;
+  }
+}
+
+/* Modal Adjustments */
+.small__modal .ant-modal-body {
+  padding-inline: 1rem !important;
+}
+
+.small__modal .ant-modal-footer {
+  min-height: 3.5rem !important;
+  border: none !important;
+  padding-right: 16px !important;
+}
+
+/* Dummy Container */
+.dummy-container {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  height: 100%;
+  padding: 10px;
+  gap: 1rem;
+}
+
+/* Textarea */
+.dummy-textarea {
+  width: 100%;
+  flex-grow: 1;
+  min-height: 150px;
+  padding: 10px;
+  resize: none;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  outline: none;
+  transition: height 0.2s ease-in-out;
+}

@@ -1,0 +1,77 @@
+// SearchUser.scss
+  .search-bar-container {
+    position: relative;
+  
+    .ant-input {
+      width: 100%;
+      height: 40px;
+      padding: 8px 40px 8px 16px;
+      font-size: 14px;
+      color: #333;
+      background-color: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      outline: none;
+      transition: all 0.2s ease-in-out;
+      height: 30px;
+      
+      &::placeholder {
+        color: #9e9e9e;
+      }
+      
+      .ant-input:focus {
+        border-color: #825fda;
+        box-shadow: none;
+      }
+    }
+
+    .ant-input-affix-wrapper{
+      border: 1px solid #e0e0e0;
+      box-shadow: #7453c8;
+
+      .ant-input-affix-wrapper:focus {
+        border: 1px solid #825fda;
+        box-shadow: #7453c8;
+      }
+
+      .ant-input-affix-wrapper:focus-within{
+        border: 1px solid #825fda;
+        // box-shadow: none;
+      }
+    }
+    
+    .search-button {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #757575;
+      
+      &:hover {
+        color: #7453c8;
+      }
+    }
+    
+    .search-icon {
+      padding: 0.5rem 0.1rem 0.5rem 0.7rem;
+      border-left: 1px solid #ccc;
+    }
+  }
+  
+  // Responsive styles
+  @media (max-width: 768px) {
+    .search-bar-container {
+      max-width: 100%;
+      
+      .ant-input {
+        font-size: 16px; // Better for mobile input
+      }
+    }
+  }

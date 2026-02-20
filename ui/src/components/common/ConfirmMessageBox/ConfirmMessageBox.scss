@@ -1,0 +1,41 @@
+.confirm__container {
+  height: 4.875rem;
+  width: 100%;
+  display: flex;
+  gap: 1.25rem;
+  justify-content: space-between;
+  background-color: rgba(82, 255, 76, 0.1);
+  font-weight: 600;
+
+  .icon__container {
+    flex-grow: 0;
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    margin-left: 3rem;
+    margin-top: -0.1rem;
+
+    .confirm__icon {
+      color: #81c784;
+      height: 1.625rem;
+    }
+  }
+
+  .info__container {
+    flex-grow: 1;
+    display: flex;
+    gap: 0.25rem;
+    flex-direction: column;
+    justify-content: center;
+
+    & p {
+      font-size: 0.875rem;
+    }
+  }
+
+  .cross__container {
+    margin-right: 0.5rem;
+    margin-top: 0.1rem;
+    cursor: pointer;
+  }
+}

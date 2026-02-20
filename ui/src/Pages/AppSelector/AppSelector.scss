@@ -1,0 +1,19 @@
+.selector__container {
+  //user detail container
+  .user-detail__container {
+    width: 100%;
+    border-bottom: 1px solid #b3b1b1;
+
+    .user-btn__container {
+      width: fit-content;
+      padding: 0.5rem 1rem;
+    }
+  }
+}
+
+//app selector container
+.app-selector__container {
+  width: 100%;
+  height: 100%;
+  padding: 3rem 0.5rem;
+}

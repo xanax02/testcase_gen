@@ -1,0 +1,30 @@
+.raw-json__container {
+  margin-top: 1.375rem;
+}
+
+.raw-json__heading {
+  margin-bottom: 0.5rem;
+
+  .h4 {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}
+
+.json-desc__container {
+  margin-top: 0;
+  padding-top: 0;
+  .raw-json__textarea {
+    height: 20.75rem;
+    margin-top: 0.5rem;
+
+    & * {
+      resize: none;
+    }
+  }
+  p {
+    margin-top: 0.2rem;
+    color: #ff2b2b;
+    font-weight: 400;
+  }
+}

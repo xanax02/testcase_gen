@@ -1,0 +1,25 @@
+.root__container {
+  width: 100%;
+  height: 100vh;
+}
+
+.outlet__container {
+  background-color: #fff;
+  height: 100vh;
+  }
+
+.sidebar-btn {
+  position: absolute;
+  top: 0.8em;
+  left: 1em;
+}
+
+@media screen and (max-width: 991px) {
+  .sidebar-btn {
+    position: relative;
+    top: 0.8em;
+    left: 1em;
+    clear: right;
+    margin-bottom: 0.8rem;
+  }
+}

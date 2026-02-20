@@ -1,0 +1,90 @@
+.template__container {
+  height: 100%;
+  border-top: 1px solid #e7e8ee;
+  padding: 1rem 3.375rem;
+  overflow-y: scroll;
+
+  .tc-name-block {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e7e8ee;
+  }
+
+  .template-heading {
+    font-size: 1rem;
+    font-weight: 600;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.25rem;
+
+    .template-title {
+      flex-grow: 1;
+    }
+
+    .template-options {
+      width: 10rem;
+    }
+  }
+
+  .testcode-heading {
+    margin-top: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e7e8ee;
+  }
+
+  .template__code-editor {
+    width: 100% !important;
+  }
+  .ace_editor,
+  .ace_editor * {
+    font-family: "Monaco", "Menlo", "Ubuntu Mono", "Droid Sans Mono", "Consolas",
+      monospace !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    font-size: 16px !important;
+    direction: ltr !important;
+    text-align: left !important;
+  }
+
+  .template-testcase {
+    margin-bottom: 2rem;
+  }
+
+  .margin-top {
+    margin-top: 1rem;
+    border-top: 1px solid #e7e8ee;
+    padding-top: 0.5rem;
+  }
+
+  .template-input {
+    font-size: 0.875rem;
+  }
+}
+
+.margin-inline-zero {
+  margin-inline: 0 !important;
+  padding-inline: 1rem;
+  border-bottom: 1px solid #e7e8ee;
+}
+
+.tc-name-input {
+  width: 100%;
+  padding: 0.5rem 2.5rem 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  box-sizing: border-box;
+  height: 2.5rem;
+  font-size: 0.875rem;
+  color: #111827;
+  background-color: #fff;
+  transition:
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
+
+  &:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  }
+}

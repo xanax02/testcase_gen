@@ -1,0 +1,9 @@
+.sider__container {
+  border-right: 1px solid #dbdce6 !important;
+  background-color: #fff !important;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000; /* Ensures the sidebar stays above other content */
+}

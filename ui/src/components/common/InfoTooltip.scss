@@ -1,0 +1,47 @@
+.info-tooltip-container {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  color: #6b7280; // Gray-500
+  margin-left: 0.5rem;
+  vertical-align: middle;
+
+  &:hover {
+    color: #3b82f6; // Blue-500
+  }
+}
+
+.tooltip-portal-card {
+  position: fixed;
+  z-index: 9999;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  padding: 12px;
+  width: 280px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #374151;
+  pointer-events: none;
+
+  .tooltip-header {
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #111827;
+  }
+
+  .tooltip-body {
+    margin-bottom: 8px;
+  }
+
+  .tooltip-formula {
+    background-color: #f3f4f6;
+    padding: 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: #4b5563;
+    border: 1px solid #e5e7eb;
+  }
+}

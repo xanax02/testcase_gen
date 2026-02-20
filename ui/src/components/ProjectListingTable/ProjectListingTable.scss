@@ -1,0 +1,175 @@
+.project-table-container {
+  #loading {
+    position: relative;
+    min-height: 200px;
+    width: 100%;
+    overflow-x: auto; // Enable horizontal scrolling for the container
+    .project-name-title {
+    padding-left: 20px;
+  }
+  .project-link {
+    display: block;
+    text-align: left;
+  }
+  }
+
+  .ant-table-wrapper {
+    width: 100%;
+    overflow-x: auto; // Double protection for scrolling
+    
+    .ant-table {
+      background-color: #fff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      font-family: Arial, sans-serif;
+      min-width: 100%; // Ensure table is at least as wide as container
+      
+      // Header styles
+      .ant-table-thead>tr>th {
+        background-color: #f5f5f5;
+        color: #333;
+        font-weight: bold;
+        padding: 12px;
+        border: none;
+        white-space: nowrap;
+        text-align: center;
+      }
+
+      // Body styles
+      .ant-table-tbody {
+        >tr>td {
+          padding: 12px;
+          border: none;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis; // Adds ellipsis for overflowed text
+          text-align: center; // Center-align cell content
+        }
+
+        >tr:hover>td {
+          background-color: #f9f9f9;
+        }
+      }
+    }
+  }
+
+  // Responsive adjustments
+   .custom-row-height {
+    height: 60px; // Adjust this value for your desired row height
+  }
+
+  // Custom classes for specific cells
+  .project-name-cell,
+  .project-description-cell {
+    max-width: 200px; // Adjust based on the layout
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .action-link {
+    color: #999;
+    cursor: pointer;
+  }
+  @media (max-width: 1200px) {
+    .ant-table {
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .ant-table {
+      font-size: 12px;
+      .ant-table-thead > tr > th,
+      .ant-table-tbody > tr > td {
+        padding: 8px; // Reduce padding
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .ant-table {
+      font-size: 11px;
+      .ant-table-thead > tr > th,
+      .ant-table-tbody > tr > td {
+        padding: 6px; // Further reduce padding for small screens
+      }
+    }
+  }
+}
+
+
+.common-modal-delete{
+  
+    // need to change the class to the className of the common modal
+      .ant-modal-content {
+        padding: 0;
+        // width: 30rem;
+        justify-content: center;
+        justify-self: center;
+    
+        .ant-modal-close {
+          top: 0.8rem;
+          right: 0.8rem;
+          display: flex;
+          font-size: 16px;
+          font-style: normal;
+          line-height: 22px;
+          justify-content: center;
+          text-transform: none;
+          text-rendering: auto;
+          color: #5d5d5d;
+        }
+        .ant-modal-header {
+          display: flex;
+          padding-top: 0.75rem;
+          margin-top: 1rem;
+          margin: 0.5rem;
+          font-size: larger;
+          font-weight: 500;
+        }
+    
+        .ant-modal-body {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          padding: 0 1rem;
+          margin: 1.2rem;
+          font-size: medium;
+          height: 60px;
+        }
+    
+        .ant-modal-footer {
+          padding: 0;
+          /* Sets padding to zero */
+          min-height: 50px;
+          border: none;
+          text-align: end;
+          background: transparent;
+          margin: 1rem;
+          gap: 1rem;
+        .ant-btn {
+            cursor: pointer;
+            
+            &:hover {
+              cursor: pointer; // Ensures pointer style on hover
+              // background-color: #e8e8e8; // Optional: Add hover effects for visibility
+            }
+          }
+        }
+      }
+    }
+    .project-link {
+      text-decoration: none; /* Remove default underline */
+      color: inherit;
+      cursor: pointer;
+    
+      &:hover,
+      &:focus {
+        color: #333;
+        text-decoration: underline;
+        text-decoration-color: grey; /* Grey underline */
+      }
+    }
+    
+

@@ -1,0 +1,76 @@
+.user-analytics-page {
+  padding: 1.25rem;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+
+  .analytics-controls-card {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    margin-left: 4.3125rem;
+    margin-right: 4.3125rem;
+    background-color: hsl(0, 0%, 97%);
+  }
+
+  .analytics-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-end;
+  }
+
+  .analytics-control {
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+
+    .analytics-label {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+  }
+
+  .analytics-chart-card {
+    background-color: hsl(0, 0%, 97%);
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    margin-left: 4.3125rem;
+    margin-right: 4.3125rem;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    min-height: 220px;
+    max-height: 100%;
+    position: relative;
+    overflow: hidden;
+
+    .analytics-units {
+      position: absolute;
+      right: 24px;
+      bottom: 14px;
+      color: #666;
+      font-size: 0.95rem;
+      padding: 4px 12px;
+      font-weight: 500;
+      pointer-events: none;
+      z-index: 2;
+      letter-spacing: 0.02em;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .analytics-chart-card {
+      margin-left: 1rem;
+      margin-right: 1rem;
+      min-height: 140px;
+      max-height: 100%;
+    }
+    .analytics-controls-card {
+      margin-left: 1rem;
+      margin-right: 1rem;
+    }
+  }
+}

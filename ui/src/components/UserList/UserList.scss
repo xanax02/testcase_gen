@@ -1,0 +1,49 @@
+
+.user-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    width: 100%;
+    max-width: 1200px; // Add a max-width to create a container
+    margin: 0 auto; // Center the container horizontally
+    padding: 0 1rem; // Add some padding on the sides
+    box-sizing: border-box; // Ensure padding is included in width calculations
+  }
+  
+  .navbar-user {
+    background-color: #f5f5f5;
+    width: 100%; 
+  }
+  
+  .header-container {
+    display: flex;
+    flex-direction: row;
+    font-family: 'DM Sans', sans-serif; 
+    font-size: 1.75rem;
+    line-height: 1.6275rem;
+    letter-spacing: 0.5%;
+    color: #333;
+    padding-top: 1%;
+    margin: 1rem 0;
+    width: 100%; 
+    justify-content: space-between;
+  }
+  
+  .search-bar, .user-table {
+    width: 100%; 
+    margin: 0.2rem 0; 
+  }
+
+  .pagination{
+    display: flex;
+    justify-content: right;
+    // position: fixed;
+    // bottom: 30px;
+  }
+ 
+  @media (max-width: 768px) {
+    .pagination {
+      padding: 10px;
+      font-size: 14px;
+    }
+  }

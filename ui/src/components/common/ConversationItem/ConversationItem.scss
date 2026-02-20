@@ -1,0 +1,71 @@
+.chat-history__block {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0rem 1.5rem;
+  height: 2.75rem;
+  color: #8285a6;
+
+  &:hover {
+    background-color: #f3f3f7;
+  }
+
+  .block__message {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .block-icon {
+      width: 2rem;
+      margin-top: 0.1rem;
+    }
+
+    .block__title--isActive {
+      width: 13rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .block__title {
+      width: 16.5rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .block__title--no-chat {
+      margin-top: -2rem;
+      font-size: 0.875rem;
+    }
+
+    & p {
+      color: #757575;
+      font-size: 1rem;
+    }
+
+    .icon--active {
+      color: #7453c8;
+    }
+  }
+
+  .block__action {
+    display: none;
+  }
+
+  .block__action--isActive {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    z-index: 999;
+  }
+}
+
+.chat-history__block--isActive {
+  background-color: #f3f3f7;
+}
+
+.chat-history__block--testcode {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}

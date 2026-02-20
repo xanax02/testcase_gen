@@ -1,0 +1,22 @@
+.prompt__container{
+
+    border-radius: 4px;
+    margin-bottom: 1.25rem;
+    margin-top: 1.25rem;
+    color: #757575;
+    cursor: pointer;
+
+    height: 43rem;
+
+    box-sizing: border-box;
+
+    .prompt__header{
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .prompt__content{
+        word-wrap: break-word;
+        white-space: pre-wrap;
+    }
+}

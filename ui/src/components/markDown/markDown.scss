@@ -1,0 +1,174 @@
+.markdown-wrapper {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.markdown-container {
+  width: 100%;
+  flex: 1 1 0%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Style for selected radio button */
+.markdown-wrapper
+  .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+  background: rgb(116, 83, 200) !important;
+  color: #fff !important;
+  border-color: #3c3c3c !important;
+  font-weight: bold;
+}
+
+/* Unselected radio button styles */
+.markdown-wrapper
+  .ant-radio-button-wrapper:not(.ant-radio-button-wrapper-checked):not(
+    .ant-radio-button-wrapper-disabled
+  ) {
+  background: rgb(40, 42, 54) !important;
+  color: #fff !important;
+  border-color: #3c3c3c;
+  font-weight: normal;
+  transition: color 0.2s;
+}
+
+/* Hover effect for unselected radio button */
+.markdown-wrapper
+  .ant-radio-button-wrapper:not(.ant-radio-button-wrapper-checked):not(
+    .ant-radio-button-wrapper-disabled
+  ):hover {
+  color: rgb(116, 83, 200) !important;
+}
+
+/* Style for disabled radio button */
+.markdown-wrapper .ant-radio-button-wrapper-disabled {
+  background: rgb(40, 42, 54) !important;
+  color: #ccc !important; /* Ensure text is visible */
+  border-color: #3c3c3c;
+  font-weight: normal;
+}
+
+.steps-panel {
+  background-color: rgb(40, 42, 54);
+  width: 220px;
+  padding-right: 10px;
+  padding-top: 10px;
+  border-right: 1px solid #3c3c3c;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.step-btn {
+  background-color: #44475a;
+  border: none;
+  color: #f8f8f2;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+/* Truncate long step descriptions with ellipsis */
+.step-btn-text {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  max-width: 200px;
+}
+
+.step-btn:hover {
+  background-color: #6272a4;
+}
+
+.step-btn.active {
+  background-color: rgb(116, 83, 200);
+  color: #000;
+  font-weight: bold;
+}
+
+/* Show full name for selected step, allow wrapping and increase height */
+.step-btn.active .step-btn-text {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  word-break: break-word;
+  max-width: 100%;
+  display: block;
+}
+
+.markdown-pre {
+  background-color: rgb(40, 42, 54);
+  color: white;
+  border-radius: 1rem;
+  box-shadow: none !important;
+  color: white;
+  position: relative;
+}
+
+/* Only for stepwise code view */
+.stepwise-code-container {
+  min-height: 500px;
+  overflow-y: visible;
+  position: relative;
+}
+
+div[class*="language-"] {
+  width: 100%;
+  display: block;
+  margin: 0;
+  padding: 10px;
+  background-color: rgb(40, 42, 54);
+}
+
+.highlighted-step {
+  background-color: rgba(116, 83, 200, 0.3);
+  // border-left: 4px solid rgb(116, 83, 200);
+  display: block;
+  padding-left: 8px;
+  transition: background 0.3s ease;
+}
+
+.highlighted-step {
+  background-color: rgba(116, 83, 200, 0.3) !important;
+  // border-left: 4px solid rgb(116, 83, 200) !important;
+  display: block !important;
+  padding-left: 8px !important;
+}
+
+.react-syntax-highlighter-line-number {
+  color: #666;
+  padding-right: 10px;
+}
+
+.syntax-scroll-x-python {
+  overflow-x: auto;
+  overflow-y: auto;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+  margin-top: -1rem;
+  min-width: 0;
+}
+
+.syntax-scroll-x-python pre,
+.syntax-scroll-x-python code,
+.syntax-scroll-x-python .react-syntax-highlighter {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  white-space: pre;
+}
+
+.syntax-scroll-x-python pre {
+  min-width: fit-content;
+  display: inline-block;
+  white-space: pre;
+}

@@ -1,0 +1,12 @@
+.settings-container {
+  display: flex;
+  height: 100vh; /* Ensure the container takes the full viewport height */
+}
+
+
+
+.content-container {
+  flex-grow: 1; /* Remaining space is used by the content container */
+  padding: 20px; /* You can use CSS variables for consistency if needed */
+  min-width: 0; /* Ensures content container can shrink properly without overflowing */
+}

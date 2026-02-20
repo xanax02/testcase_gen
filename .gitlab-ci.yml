@@ -1,0 +1,475 @@
+stages:
+  - lint_frontend
+  - build_frontend
+  # - lint_backend
+  - smoke_test
+  - test
+  - notify_slack
+  - prepare
+  - build_image
+  - deploy_to_vm
+  - daily_deployment
+
+lint_frontend:
+  stage: lint_frontend
+  image: node:18.12.0
+  script:
+    - cd ui
+    - npm install
+    - npm run lint
+  rules:
+    # On any commit to any branch
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: on_success
+
+    # On any merge request (to any branch)
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: on_success
+
+
+build_frontend:
+  stage: build_frontend
+  image: node:18.12.0
+  script:
+    - cd ui
+    - npm install
+    - npm run build
+  rules:
+    # On any commit to any branch
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: on_success
+
+    # On any merge request (to any branch)
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: on_success
+
+
+# lint_backend:
+#   stage: lint_backend
+#   image: "python:3.11.0"
+#   before_script:
+#     - python --version
+#     - cd backend
+#     - pip install --upgrade pip
+#     - pip install -r requirements.txt
+#   script:
+#     - pylint --rcfile testcase_backend_project/.pylintrc testcase_backend_project/*
+
+smoke_test:
+  stage: smoke_test
+  image: python:3.9.10
+  tags:
+    - runner10
+  before_script:
+    - cd tests
+    - pip install -r requirements.txt
+    - sed -i "s|%%BASE_URL%%|$BASE_URL|g" config/config_common.py
+    - sed -i "s|%%BASE_USERNAME%%|$BASE_USERNAME|g" config/config_common.py
+    - sed -i "s|%%BASE_PASSWORD%%|$BASE_PASSWORD|g" config/config_common.py
+  script:
+    - echo "Running smoke tests"
+    - pytest smoke_tests/ --html=smoke_report.html --self-contained-html
+  artifacts:
+    paths:
+      - tests/smoke_report.html
+      - tests/coriolis_ai_lab.log
+      - tests/smoke_test_summary.txt
+    expire_in: 1 week
+    when: always  # Store report even if tests fail
+  allow_failure: false  # Fail pipeline if smoke tests fail
+  rules:
+    # # Run on MRs to main
+    # - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main" && $CI_PIPELINE_SOURCE == "merge_request_event"'
+    #   when: on_success
+    # # Run on commits to main
+    # - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"'
+    #   when: on_success
+    # Run on schedule
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_SCHEDULE == "smoke_test_schedule"'
+      when: on_success  # Run only for scheduled smoke test pipeline
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_SCHEDULE == "daily_smoke_test"'
+      when: on_success  # Run only for daily scheduled smoke test
+
+notify_slack:
+  stage: notify_slack
+  image: curlimages/curl:latest
+  needs:
+    - job: smoke_test
+      artifacts: true
+  script:
+    - |
+      # Read the content of the summary file
+      LOG_CONTENT=$(cat tests/smoke_test_summary.txt)
+      
+      # Escape backslashes, backticks, and replace newlines with \n
+      ESCAPED_LOG_CONTENT=$(echo "$LOG_CONTENT" | sed -e 's/\\/\\\\/g' -e 's/`/\\`/g' -e ':a;N;$!ba;s/\n/\\n/g')
+      
+      # Construct the JSON payload
+      PAYLOAD=$(cat <<EOF
+      {
+        "text": "🚀 *Test Results for ${CI_PROJECT_NAME}* 🚀\\n*Pipeline:* <${CI_PROJECT_URL}/pipelines/${CI_PIPELINE_ID}|#${CI_PIPELINE_ID}>\\n*Branch:* ${CI_COMMIT_REF_NAME}\\n*App Link:* ${BASE_URL}\\n\\n\`\`\`\\n${ESCAPED_LOG_CONTENT}\\n\`\`\`"
+      }
+      EOF
+      )
+      
+      # Send the payload to Slack
+      curl -X POST -H 'Content-type: application/json' --data "$PAYLOAD" "$SLACK_WEBHOOK_URL"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_SCHEDULE == "smoke_test_schedule"'
+      when: always  # Run only for scheduled smoke test pipeline
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_SCHEDULE == "daily_smoke_test"'
+      when: always  # Run only for daily scheduled smoke testnotify_slack pipeline
+      
+  when: always  # Ensures it runs even if the pipeline fails
+
+test:
+  stage: test
+  needs: []
+  image: python:3.9.10
+  tags:
+    - runner10
+  before_script:
+    - cd tests
+    - pip install -r requirements.txt
+    - sed -i "s|%%BASE_URL%%|$BASE_URL|g" config/config_common.py
+    - sed -i "s|%%BASE_USERNAME%%|$BASE_USERNAME|g" config/config_common.py
+    - sed -i "s|%%BASE_PASSWORD%%|$BASE_PASSWORD|g" config/config_common.py
+  script:
+    - echo "Running full test suite (excluding smoke tests)"
+    - pwd
+    - echo "Running pytest"
+    # Run tests and capture exit code
+    - pytest --ignore=smoke_tests --ignore=e2e/chatbotapp --ignore=e2e/licensing --ignore=unit/cbconversation_type --ignore=unit/cbconversations --ignore=test_cleanup.py --html=report.html --self-contained-html || TEST_EXIT_CODE=$?
+    - echo "Setting permissions"
+    - chmod -R 755 .
+    - echo "Listing files in current directory"
+    - ls -l
+    - if [ -f report.html ]; then echo "Report found"; else echo "Report not found"; fi
+    - echo "Running test_cleanup.py"
+    - pytest test_cleanup.py
+    # Exit with the original pytest exit code (fail if tests failed)
+    - exit ${TEST_EXIT_CODE:-0}
+  artifacts:
+    paths:
+      - tests/report.html
+      - tests/coriolis_ai_lab.log
+      - tests/full_test_summary.txt
+    expire_in: 1 week
+    when: always  # Ensures artifacts are stored even if the job fails
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_SCHEDULE == "full_test_schedule"'
+      when: on_success  # Run only for scheduled full test pipeline
+  allow_failure: false
+
+notify_slack_main:
+  stage: notify_slack
+  image: curlimages/curl:latest
+  needs:
+    - job: test
+      artifacts: true
+  script:
+    - |
+      if [ -f tests/full_test_summary.txt ]; then
+        LOG_CONTENT=$(cat tests/full_test_summary.txt)
+      else
+        LOG_CONTENT="❌ No summary file found. Something went wrong."
+      fi
+      
+      ESCAPED_LOG_CONTENT=$(echo "$LOG_CONTENT" | sed -e 's/\\/\\\\/g' -e 's/`/\\`/g' -e ':a;N;$!ba;s/\n/\\n/g')
+      
+      PAYLOAD=$(cat <<EOF
+      {
+        "text": "🚀 *Main Test Results for ${CI_PROJECT_NAME}* 🚀\\n*Pipeline:* <${CI_PROJECT_URL}/pipelines/${CI_PIPELINE_ID}|#${CI_PIPELINE_ID}>\\n*Branch:* ${CI_COMMIT_REF_NAME}\\n*App Link:* ${BASE_URL}\\n\\n\`\`\`\\n${ESCAPED_LOG_CONTENT}\\n\`\`\`"
+      }
+      EOF
+      )
+      
+      curl -X POST -H 'Content-type: application/json' --data "$PAYLOAD" "$SLACK_WEBHOOK_URL"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_SCHEDULE == "full_test_schedule"'
+      when: always  # Run only for scheduled full test pipeline
+  when: always
+  artifacts:
+    paths:
+      - tests/full_test_summary.txt
+    expire_in: 1 week
+
+prepare:
+  image: alpine:latest
+  stage: prepare
+  variables:
+    CONFIG_JSON: "config.json"
+    LOCAL_SETTINGS: "backend/testcase_backend_project/testcase_backend_project/local_settings.py"
+    DRIVE_CREDS: "backend/testcase_backend_project/chatbotUI/services/videoUtils/GoogleDrive/drive_cred.json"
+    SSL_CERT: "testcases-ssl.crt"
+    SSL_KEY: "testcases-ssl.key"
+  script:
+    - echo "Updating build number in build_version file"
+    - apk update
+    - apk add make git
+    - make --version # Verify that make is installed
+    - echo "Creating Makefile"
+    - |
+      cat << 'EOF' > Makefile
+      # Path to the build version file
+      BUILD_VERSION_FILE=backend/testcase_backend_project/testcase_backend_project/build_version.txt
+
+      # Default target
+      .PHONY: all
+      all: increment_build_number
+
+      # Function to increment build number
+      .PHONY: increment_build_number
+      increment_build_number:
+      	@if [ ! -f $(BUILD_VERSION_FILE) ]; then \
+      	    echo "Version: 1.0.1" > $(BUILD_VERSION_FILE); \
+      	    echo "Build Number: 0" >> $(BUILD_VERSION_FILE); \
+      	fi
+      	@VERSION=$$(grep "Version" $(BUILD_VERSION_FILE) | awk -F": " '{print $$2}'); \
+      	BUILD_NUMBER=$$(grep "Build Number" $(BUILD_VERSION_FILE) | awk -F": " '{print $$2}'); \
+      	NEW_BUILD_NUMBER=$$((BUILD_NUMBER + 1)); \
+      	echo "Version: $$VERSION" > $(BUILD_VERSION_FILE); \
+      	echo "Build Number: $$NEW_BUILD_NUMBER" >> $(BUILD_VERSION_FILE); \
+      	echo "Incremented Build Number to $$NEW_BUILD_NUMBER"
+      EOF
+    - echo "===== Begin Makefile ====="
+    - cat -A Makefile
+    - echo "===== End Makefile ====="
+    - make
+    - git add backend/testcase_backend_project/testcase_backend_project/build_version.txt
+    - git commit -m "Incremented build number"
+    - git push https://None:$COMMIT_TOKEN@gitlab.corp.coriolis.in/ml/product-engineering/testcase-generation HEAD:$CI_COMMIT_REF_NAME
+    - echo "Preparing the configuration files"
+    - cp "$config_json" "$CONFIG_JSON"
+    - cat "$CONFIG_JSON"
+    - touch "$LOCAL_SETTINGS"
+    - cp "$local_settings_py" "$LOCAL_SETTINGS"
+    - cat "$LOCAL_SETTINGS"
+    - touch "$DRIVE_CREDS"
+    - cp "$drive_cred_json" "$DRIVE_CREDS"
+    - cat "$DRIVE_CREDS"
+    - cp "$testcases_ssl_crt" "$SSL_CERT"
+    - cat "$SSL_CERT"
+    - cp "$testcases_ssl_key" "$SSL_KEY"
+    - cat "$SSL_KEY"
+  tags:
+    - runner10
+  artifacts:
+    paths:
+      - backend/testcase_backend_project/testcase_backend_project/build_version.txt
+      - config.json
+      - backend/testcase_backend_project/testcase_backend_project/local_settings.py
+      - backend/testcase_backend_project/chatbotUI/services/videoUtils/GoogleDrive/drive_cred.json
+      - testcases-ssl.crt
+      - testcases-ssl.key
+      - .env
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_SCHEDULE == "deploy_schedule"'
+
+build_image:
+  image: docker:20.10.16
+  stage: build_image
+  services:
+    - docker:20.10.16-dind
+  variables:
+    IMAGE_TAG: "$CI_REGISTRY_IMAGE:latest"
+  script:
+    - echo "Logging in to GitLab Container Registry..."
+    - echo "$CONTAINER_REGISTRY_TOKEN" | docker login "gitlab.corp.coriolis.in:5005" -u "None" --password-stdin
+    - docker build -t "$IMAGE_TAG" .
+    - docker push "$IMAGE_TAG"
+  tags:
+    - runner10
+  dependencies:
+    - prepare
+  artifacts:
+    expire_in: 1 day
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_SCHEDULE == "deploy_schedule"'
+
+deploy_to_vm:
+  stage: deploy_to_vm
+  image: alpine:latest # Use an image with SSH client and Docker CLI installed
+  variables:
+    SSH_PRIVATE_KEY: "$SSH_PRIVATE_KEY" # Private SSH key stored in GitLab CI/CD variables
+    IMAGE_TAG: "$CI_REGISTRY_IMAGE:latest"
+  before_script:
+    - apk add --no-cache openssh-client
+    - "which ssh-agent || ( apk update && apk add openssh-client )"
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - eval "$(ssh-agent -s)"
+    - ssh-add ~/.ssh/id_rsa
+    - ssh-keyscan -t rsa $VM_HOST >> ~/.ssh/known_hosts
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    - ssh -o 'StrictHostKeyChecking=no' $VM_USER@$VM_HOST "sudo docker login -u gitlab-ci-token -p $CI_JOB_TOKEN gitlab.corp.coriolis.in:5005"
+    - ssh -o 'StrictHostKeyChecking=no' $VM_USER@$VM_HOST "sudo docker pull $IMAGE_TAG"
+    - ssh -o 'StrictHostKeyChecking=no' $VM_USER@$VM_HOST "sudo docker run -d --name \"tg_$(date +%s)\" -p 80:80 -p 443:443 -p 8000:8000 $IMAGE_TAG"
+  after_script:
+    - echo "Executing after_script"
+    - rm -rf ~/.ssh/id_rsa ~/.ssh/known_hosts
+  tags:
+    - runner10
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_SCHEDULE == "deploy_schedule"'
+
+
+daily_deployment:
+  stage: daily_deployment
+  image: python:3.10-slim
+  variables:
+    VM_HOST: "chatbot-staging.corp.coriolis.in"
+    APP_DIR: "/disk2/testcase-generation"
+  before_script:
+    - apt-get update && apt-get install -y openssh-client
+    - mkdir -p ~/.ssh
+    # Debug: Check if variables are set
+    - echo "VM_HOST=$VM_HOST"
+    - echo "APP_DIR=$APP_DIR"
+    - echo "DEPLOY_SSH_KEY_STAGING is set? [ -n \"$DEPLOY_SSH_KEY_STAGING\" ] && echo Yes || echo No"
+    - echo "CONFIG_JSON_STAGING_PATH is set? [ -n \"$CONFIG_JSON_STAGING_PATH\" ] && echo Yes || echo No"
+    - echo "SSL_CRT_STAGING_PATH is set? [ -n \"$SSL_CRT_STAGING_PATH\" ] && echo Yes || echo No"
+    - echo "SSL_KEY_STAGING_PATH is set? [ -n \"$SSL_KEY_STAGING_PATH\" ] && echo Yes || echo No"
+    - cp "$DEPLOY_SSH_KEY_STAGING" ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - eval "$(ssh-agent -s)"
+    - ssh-add ~/.ssh/id_rsa
+    - ssh-keyscan -H $VM_HOST >> ~/.ssh/known_hosts
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+  script:
+    - ls -l "$DEPLOY_SSH_KEY_STAGING" || echo "Variable file not found"
+    - head -n 5 "$DEPLOY_SSH_KEY_STAGING" || echo "Cannot read key file"
+    - ssh root@$VM_HOST "echo ✅ SSH connected!"
+    # Step 1: Change to the target directory
+    - echo "Changing directory to $APP_DIR"
+    - ssh root@$VM_HOST "cd $APP_DIR"
+    # Step 2: List all running Docker containers for debugging
+    - echo "Listing running Docker containers:"
+    - ssh root@$VM_HOST "docker ps"
+    # Step 3: Check if any Docker containers are running and stop them if so
+    - |
+      echo "Checking for running Docker containers and stopping them if found..."
+      ssh root@$VM_HOST "APP_DIR='$APP_DIR';
+        set -x;
+        echo 'APP_DIR is:' $APP_DIR
+        cd \"$APP_DIR\" || exit 1
+        # Debug: Show current directory and list files
+        echo 'Current directory:'
+        pwd
+        echo 'Directory contents:'
+        ls -l
+        RUNNING_CONTAINERS=$(docker ps -q)
+        if [ -n "$RUNNING_CONTAINERS" ]; then
+          echo 'Docker containers are running:'
+          docker ps
+          echo 'Attempting to stop all containers using docker compose down...'
+          docker compose down
+        else
+          echo 'No running Docker containers found. Nothing to stop.'
+        fi
+      "
+
+    # Step 4: Switch to main branch and pull latest changes
+    - |
+      echo "Switching to main branch and pulling latest changes..."
+      ssh root@$VM_HOST "APP_DIR='$APP_DIR';
+        set -x;
+        cd \"$APP_DIR\" || exit 1
+        echo 'Switching to main branch..'
+        git checkout main
+        echo 'Pulling latest changes...'
+        git pull origin main
+        echo 'Current git status:'
+        git status
+      "
+
+    # Step 5: Create configuration files from CI variables
+    - |
+      echo "Creating configuration files from paths within APP_DIR..."
+      ssh root@$VM_HOST "APP_DIR='$APP_DIR';
+        CONFIG_SOURCE='$CONFIG_JSON_STAGING_PATH';
+        SSL_CRT_SOURCE='$SSL_CRT_STAGING_PATH';
+        SSL_KEY_SOURCE='$SSL_KEY_STAGING_PATH';
+        set -x;
+        cd \"$APP_DIR\" || exit 1
+        
+        echo 'Current directory:' \$(pwd)
+        echo 'Checking if source files exist in APP_DIR...'
+        
+        if [ ! -f \"\$CONFIG_SOURCE\" ]; then
+          echo 'ERROR: Config file not found at' \$CONFIG_SOURCE
+          ls -la . | head -10
+          exit 1
+        fi
+        if [ ! -f \"\$SSL_CRT_SOURCE\" ]; then
+          echo 'ERROR: SSL certificate not found at' \$SSL_CRT_SOURCE
+          ls -la . | head -10  
+          exit 1
+        fi
+        if [ ! -f \"\$SSL_KEY_SOURCE\" ]; then
+          echo 'ERROR: SSL key not found at' \$SSL_KEY_SOURCE
+          ls -la . | head -10
+          exit 1
+        fi
+        
+        echo 'All source files found. Creating target files...'
+        ls -la \"\$CONFIG_SOURCE\" \"\$SSL_CRT_SOURCE\" \"\$SSL_KEY_SOURCE\"
+        
+        echo 'Copying config.json...'
+        cp \"\$CONFIG_SOURCE\" config.json
+        
+        echo 'Copying SSL certificate...'
+        cp \"\$SSL_CRT_SOURCE\" testcases-ssl.crt
+        
+        echo 'Copying SSL key...'
+        cp \"\$SSL_KEY_SOURCE\" testcases-ssl.key
+        
+        echo 'Configuration files created successfully.'
+        ls -la config.json testcases-ssl.crt testcases-ssl.key
+        echo '--- config.json (first 5 lines) ---'; head -n 5 config.json
+        echo '--- testcases-ssl.crt (first 3 lines) ---'; head -n 3 testcases-ssl.crt
+        echo '--- testcases-ssl.key (first 3 lines) ---'; head -n 3 testcases-ssl.key
+      "
+
+    # Step 6: Build and run Docker containers
+    - |
+      echo "Building and running Docker containers..."
+      ssh root@$VM_HOST "APP_DIR='$APP_DIR';
+        set -x;
+        cd \"$APP_DIR\" || exit 1
+        echo 'Building Docker containers...'
+        docker compose up --build -d
+        echo 'Docker containers built and running.'
+      "
+
+    # Step 7: Clean up unnecessary Docker resources (only if /disk2 usage > 85%)
+    - |
+      echo "Checking disk usage before cleanup..."
+      ssh root@$VM_HOST "
+        set -x;
+        echo 'Checking /disk2 disk usage...'
+        DISK_USAGE=\$(df /disk2 | awk 'NR==2 {print \$5}' | sed 's/%//')
+        echo 'Current /disk2 usage: '\$DISK_USAGE'%'
+        if [ \$DISK_USAGE -gt 85 ]; then
+          echo '/disk2 usage is above 85%. Running Docker cleanup...'
+          echo 'Running system-wide Docker cleanup...'
+          docker system prune --all --force
+          echo 'Docker system cleanup completed.'
+          # Check disk usage after cleanup
+          NEW_DISK_USAGE=\$(df /disk2 | awk 'NR==2 {print \$5}' | sed 's/%//')
+          echo 'Disk usage after cleanup: '\$NEW_DISK_USAGE'%'
+        else
+          echo '/disk2 usage is '\$DISK_USAGE'%, which is below 85%. Skipping Docker cleanup.'
+        fi
+      "
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_SCHEDULE == "daily_deployment_staging"'
+      when: always
+
+
+  allow_failure: false
+  tags:
+    - runner10
